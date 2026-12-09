@@ -1,0 +1,37 @@
+{
+    "component": "Fees/Payments",
+    "url": "/fees/payments?state=trashed",
+    "version": "test",
+    "props": {
+        "page": {
+            "rows": [
+                {
+                    "payment_id": "1000000004",
+                    "student_id": "STU-1",
+                    "fee_type": "Minerval",
+                    "school_year": "2026-2027",
+                    "amount": "5.00000000",
+                    "currency": "USD",
+                    "method": "cash",
+                    "reference": "",
+                    "received_at": "2026-11-10 16:20:00",
+                    "status": "active",
+                    "record_state": "trashed",
+                    "recorded_by_name": "Jeanne Comptable"
+                }
+            ],
+            "total": 1,
+            "page": 1,
+            "per_page": 25,
+            "has_more": false
+        },
+        "filters": {
+            "state": "trashed",
+            "status": "all",
+            "from": null,
+            "to": null,
+            "school_year": "",
+            "q": ""
+        }
+    }
+}

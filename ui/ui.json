@@ -1,0 +1,9 @@
+{
+  "alias": "@school-fees",
+  "entry": "index.ts",
+  "framework": "react",
+  "surfaces": {
+    "admin": "admin/Pages"
+  },
+  "dependencies": {}
+}

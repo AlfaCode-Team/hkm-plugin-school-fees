@@ -1,0 +1,60 @@
+{
+    "component": "Fees/Schedule",
+    "url": "/fees/schedule",
+    "version": "test",
+    "props": {
+        "schedule": {
+            "as_of": "2026-11-15",
+            "rate": {
+                "date": "2026-11-15",
+                "cdf": "2800.0000",
+                "ugx": "3700.0000",
+                "provenance": "set",
+                "source": "saisi"
+            },
+            "fee_types": [
+                {
+                    "label": "Minerval",
+                    "billing_cycle": "mensuel",
+                    "individual": false,
+                    "is_default": true
+                },
+                {
+                    "label": "Uniforme",
+                    "billing_cycle": "unique",
+                    "individual": false,
+                    "is_default": false
+                }
+            ],
+            "rows": [
+                {
+                    "class_level": "5eme B",
+                    "payment_type": "Minerval",
+                    "native_amount": "40000.0000",
+                    "native_currency": "CDF",
+                    "amount_usd": "14.28571429",
+                    "configured": true,
+                    "mirror_stale": true
+                },
+                {
+                    "class_level": "6eme A",
+                    "payment_type": "Minerval",
+                    "native_amount": null,
+                    "native_currency": null,
+                    "amount_usd": "10.00000000",
+                    "configured": true,
+                    "mirror_stale": false
+                },
+                {
+                    "class_level": "__global__",
+                    "payment_type": "Uniforme",
+                    "native_amount": null,
+                    "native_currency": null,
+                    "amount_usd": "20.00000000",
+                    "configured": true,
+                    "mirror_stale": false
+                }
+            ]
+        }
+    }
+}

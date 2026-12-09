@@ -1,22 +1,131 @@
 {
     "name": "school-fees",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "kernel": "^1.19.0",
     "solves": "school.fees",
     "type": "module",
     "requires": [
-        "database.management",
-        "audit.trail",
-        "school.people",
-        "school.classes"
+        "database.management"
     ],
     "exposes": [
         "Plugins\\SchoolFees\\API\\Contracts\\SchoolFeesContract"
     ],
-    "routes": [],
+    "groups": [
+        {
+            "//": "The JSON API. The prefix lives on this group rather than module-wide `routePrefix`, because a module-wide prefix is the ROOT scope every group concatenates onto — the page group below would compile to /api/fees/fees/... (see the frontdesk module.json for the same split).",
+            "prefix": "/api/fees",
+            "filters": [
+                "auth"
+            ],
+            "routes": [
+                {
+                    "method": "GET",
+                    "path": "/amount",
+                    "handler": "Plugins\\SchoolFees\\Infrastructure\\Http\\Controllers\\FeeController@fee",
+                    "name": "fees.amount"
+                },
+                {
+                    "method": "GET",
+                    "path": "/accounts/{studentId:segment}",
+                    "handler": "Plugins\\SchoolFees\\Infrastructure\\Http\\Controllers\\FeeController@account",
+                    "name": "fees.account"
+                },
+                {
+                    "method": "GET",
+                    "path": "/payments",
+                    "handler": "Plugins\\SchoolFees\\Infrastructure\\Http\\Controllers\\FeeController@payments",
+                    "name": "fees.payment.index"
+                },
+                {
+                    "method": "GET",
+                    "path": "/payments/{paymentId:num}",
+                    "handler": "Plugins\\SchoolFees\\Infrastructure\\Http\\Controllers\\FeeController@show",
+                    "name": "fees.payment.show"
+                },
+                {
+                    "method": "GET",
+                    "path": "/pupils/{studentId:segment}/payments",
+                    "handler": "Plugins\\SchoolFees\\Infrastructure\\Http\\Controllers\\FeeController@history",
+                    "name": "fees.payment.history"
+                },
+                {
+                    "method": "POST",
+                    "path": "/payments",
+                    "handler": "Plugins\\SchoolFees\\Infrastructure\\Http\\Controllers\\FeeController@store",
+                    "name": "fees.payment.store"
+                },
+                {
+                    "method": "POST",
+                    "path": "/payments/{paymentId:num}/trash",
+                    "handler": "Plugins\\SchoolFees\\Infrastructure\\Http\\Controllers\\FeeController@trash",
+                    "name": "fees.payment.trash"
+                },
+                {
+                    "method": "POST",
+                    "path": "/payments/{paymentId:num}/restore",
+                    "handler": "Plugins\\SchoolFees\\Infrastructure\\Http\\Controllers\\FeeController@restore",
+                    "name": "fees.payment.restore"
+                },
+                {
+                    "method": "GET",
+                    "path": "/collected",
+                    "handler": "Plugins\\SchoolFees\\Infrastructure\\Http\\Controllers\\FeeController@collected",
+                    "name": "fees.collected"
+                },
+                {
+                    "method": "GET",
+                    "path": "/rate",
+                    "handler": "Plugins\\SchoolFees\\Infrastructure\\Http\\Controllers\\FeeController@rate",
+                    "name": "fees.rate"
+                },
+                {
+                    "method": "GET",
+                    "path": "/currency",
+                    "handler": "Plugins\\SchoolFees\\Infrastructure\\Http\\Controllers\\FeeController@currency",
+                    "name": "fees.currency.show"
+                },
+                {
+                    "method": "PUT",
+                    "path": "/currency",
+                    "handler": "Plugins\\SchoolFees\\Infrastructure\\Http\\Controllers\\FeeController@changeCurrency",
+                    "name": "fees.currency.change"
+                },
+                {
+                    "method": "GET",
+                    "path": "/diagnostics",
+                    "handler": "Plugins\\SchoolFees\\Infrastructure\\Http\\Controllers\\FeeController@diagnostics",
+                    "name": "fees.diagnostics"
+                }
+            ]
+        },
+        {
+            "//": "The Pageflow pages. `requires` is declared on THIS group so only these routes pull Pageflow into the request dependency graph; the JSON API stays lean.",
+            "prefix": "/fees",
+            "filters": [
+                "auth"
+            ],
+            "requires": [
+                "http.pageflow"
+            ],
+            "routes": [
+                {
+                    "method": "GET",
+                    "path": "/payments",
+                    "handler": "Plugins\\SchoolFees\\Infrastructure\\Http\\Controllers\\FeeFlowController@payments",
+                    "name": "fees.page.payments"
+                },
+                {
+                    "method": "GET",
+                    "path": "/schedule",
+                    "handler": "Plugins\\SchoolFees\\Infrastructure\\Http\\Controllers\\FeeFlowController@schedule",
+                    "name": "fees.page.schedule"
+                }
+            ]
+        }
+    ],
     "emits": [],
     "listens": [],
     "files": [],
-    "documentation": "Fee configuration and the payments ledger. Owns the ONE FeeResolver: individual (0 = exemption) -> class+term -> class+type -> boarding.",
+    "documentation": "Fee configuration and the payments ledger. Owns the ONE FeeResolver — individual (0 = exemption) -> class+term -> class+type -> boarding — replacing the legacy's two copies, one in PHP and one in JavaScript. The balance a pupil owes is DERIVED from the schedule and the ledger, never read from payments.balance, which the legacy accepts from the request body.",
     "config": []
 }

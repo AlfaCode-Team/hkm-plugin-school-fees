@@ -1,0 +1,65 @@
+{
+    "component": "Fees/Payments",
+    "url": "/fees/payments",
+    "version": "test",
+    "props": {
+        "page": {
+            "rows": [
+                {
+                    "payment_id": "1000000003",
+                    "student_id": "STU-3",
+                    "fee_type": "Uniforme",
+                    "school_year": "2026-2027",
+                    "amount": "20.00000000",
+                    "currency": "USD",
+                    "method": "mobile",
+                    "reference": "MP-45",
+                    "received_at": "2026-11-03 14:05:00",
+                    "status": "active",
+                    "record_state": "live",
+                    "recorded_by_name": "Jeanne Comptable"
+                },
+                {
+                    "payment_id": "1000000002",
+                    "student_id": "STU-2",
+                    "fee_type": "Minerval",
+                    "school_year": "2026-2027",
+                    "amount": "14.28571429",
+                    "currency": "CDF",
+                    "method": "bank",
+                    "reference": "VIR-778",
+                    "received_at": "2026-10-02 11:30:00",
+                    "status": "active",
+                    "record_state": "live",
+                    "recorded_by_name": "Jeanne Comptable"
+                },
+                {
+                    "payment_id": "1000000001",
+                    "student_id": "STU-1",
+                    "fee_type": "Minerval",
+                    "school_year": "2025-2026",
+                    "amount": "10.00000000",
+                    "currency": "USD",
+                    "method": "cash",
+                    "reference": "",
+                    "received_at": "2026-09-14 09:00:00",
+                    "status": "active",
+                    "record_state": "live",
+                    "recorded_by_name": "Jeanne Comptable"
+                }
+            ],
+            "total": 3,
+            "page": 1,
+            "per_page": 25,
+            "has_more": false
+        },
+        "filters": {
+            "state": "live",
+            "status": "all",
+            "from": null,
+            "to": null,
+            "school_year": "",
+            "q": ""
+        }
+    }
+}
